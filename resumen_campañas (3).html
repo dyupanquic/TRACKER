@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Resumen de Campañas – Tracker Semanal</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Nunito',sans-serif; background:#f5f5f5; padding:28px 24px; }
+  h1 { text-align:center; font-size:22px; font-weight:900; color:#333; margin-bottom:28px; letter-spacing:-0.3px; }
+
+  .campaign-section { margin-bottom:10px; }
+  .campaign-header { font-size:10px; font-weight:900; text-transform:uppercase; letter-spacing:0.15em; color:#888; margin-bottom:6px; padding-left:4px; }
+  .campaign-row { display:flex; gap:10px; align-items:stretch; margin-bottom:20px; padding:12px; border-radius:18px; }
+
+  .pop-card { flex:1; border-radius:16px; padding:14px 14px 12px; display:flex; flex-direction:column; align-items:center; min-width:0; overflow:hidden; }
+  .pop-card h3 { font-size:12px; font-weight:800; color:#fff; margin-bottom:2px; width:100%; }
+  .pop-card .pos-count { font-size:10px; font-weight:600; color:rgba(255,255,255,0.75); margin-bottom:8px; width:100%; }
+
+  .donut-wrap { position:relative; width:100px; height:100px; flex-shrink:0; }
+  .donut-wrap canvas { width:100px !important; height:100px !important; }
+  .donut-pct { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:17px; font-weight:900; color:#fff; pointer-events:none; }
+
+  .pop-legend { display:flex; justify-content:center; gap:10px; margin-top:8px; width:100%; }
+  .pop-legend span { display:flex; align-items:center; gap:4px; font-size:9px; font-weight:700; color:rgba(255,255,255,0.85); }
+  .pop-legend .dot { width:8px; height:8px; border-radius:2px; flex-shrink:0; }
+
+  .materials-tag { background:rgba(255,255,255,0.22); border-radius:10px; padding:7px 10px; margin-top:8px; font-size:9px; font-weight:700; color:#fff; line-height:1.6; width:100%; }
+  .materials-tag ul { list-style:disc; padding-left:12px; margin:0; }
+
+  .dates-card { width:145px; flex-shrink:0; border-radius:16px; padding:14px 12px 12px; display:flex; flex-direction:column; justify-content:flex-start; }
+  .dates-card .dates-title { font-size:12px; font-weight:800; margin-bottom:2px; }
+  .date-label { font-size:9px; font-weight:700; opacity:0.65; text-transform:uppercase; letter-spacing:0.05em; margin-top:10px; }
+  .date-value { font-size:14px; font-weight:900; margin-top:2px; }
+  .date-icon { font-size:18px; }
+
+  .theme-red .campaign-row { background:#fde8e4; }
+  .theme-red .pop-card { background:#e85d45; }
+  .theme-red .dates-card { background:#fcd6d0; color:#c0392b; }
+  .theme-red .dates-card .dates-title { color:#c0392b; }
+
+  .theme-blue .campaign-row { background:#daf0fb; }
+  .theme-blue .pop-card { background:#3ab4e0; }
+  .theme-blue .dates-card { background:#b8e3f5; color:#1a7da6; }
+  .theme-blue .dates-card .dates-title { color:#1a7da6; }
+
+  .theme-purple .campaign-row { background:#ede4fc; }
+  .theme-purple .pop-card { background:#7c4fcc; }
+  .theme-purple .dates-card { background:#d9c8f7; color:#5a2da6; }
+  .theme-purple .dates-card .dates-title { color:#5a2da6; }
+</style>
+</head>
+<body>
+<h1>📊 Resumen de Campañas</h1>
+
+<!-- LS ECLIPSE -->
+<div class="campaign-section theme-red">
+  <div class="campaign-header">LS Eclipse</div>
+  <div class="campaign-row">
+    <div class="pop-card">
+      <h3>Primary POP* Status</h3><div class="pos-count">2,869 POS</div>
+      <div class="donut-wrap"><canvas id="e_pri"></canvas><div class="donut-pct">58%</div></div>
+      <div class="pop-legend"><span><div class="dot" style="background:rgba(255,255,255,0.35)"></div>Pending</span><span><div class="dot" style="background:#fff"></div>Completed</span></div>
+      <div class="materials-tag"><ul><li>Placa de cigarrera</li></ul></div>
+    </div>
+    <div class="pop-card">
+      <h3>Secondary POP** Status</h3><div class="pos-count">18,572 POS</div>
+      <div class="donut-wrap"><canvas id="e_sec"></canvas><div class="donut-pct">100%</div></div>
+      <div class="pop-legend"><span><div class="dot" style="background:rgba(255,255,255,0.35)"></div>Pending</span><span><div class="dot" style="background:#fff"></div>Completed</span></div>
+      <div class="materials-tag"><ul><li>Table tent</li><li>Jalavista</li><li>Correas marca precio</li><li>Hoja catálogo</li><li>Abanico</li><li>Glorificadores</li><li>Flyer B2B</li><li>Sticker de frío</li><li>Vibrin</li><li>Acoples</li></ul></div>
+    </div>
+    <div class="dates-card">
+      <div style="display:flex;justify-content:space-between"><div class="dates-title">Campaign Dates</div><div class="date-icon">📅</div></div>
+      <div><div class="date-label">Kick off:</div><div class="date-value">16/11/2025</div></div>
+      <div><div class="date-label">Projected end date:</div><div class="date-value">23/03/2026</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- LS CORE -->
+<div class="campaign-section theme-red">
+  <div class="campaign-header">LS Core</div>
+  <div class="campaign-row">
+    <div class="pop-card">
+      <h3>Secondary POP Status</h3><div class="pos-count">188 POS</div>
+      <div class="donut-wrap"><canvas id="lsc_sec"></canvas><div class="donut-pct">97%</div></div>
+      <div class="pop-legend"><span><div class="dot" style="background:rgba(255,255,255,0.35)"></div>Pending</span><span><div class="dot" style="background:#fff"></div>Completed</span></div>
+      <div class="materials-tag"><ul><li>Cava</li><li>Sticker counter</li><li>Table tent</li><li>Vibrin</li></ul></div>
+    </div>
+    <div class="dates-card">
+      <div style="display:flex;justify-content:space-between"><div class="dates-title">Campaign Dates</div><div class="date-icon">📅</div></div>
+      <div><div class="date-label">Kick off:</div><div class="date-value">08/01/2026</div></div>
+      <div><div class="date-label">Projected end date:</div><div class="date-value">18/04/2026</div></div>
+    </div>
+    <div style="flex:2"></div>
+  </div>
+</div>
+
+<!-- VELO OCASSIONS -->
+<div class="campaign-section theme-blue">
+  <div class="campaign-header">Velo Ocassions</div>
+  <div class="campaign-row">
+    <div class="pop-card">
+      <h3>Primary POP Status</h3><div class="pos-count">559 POS</div>
+      <div class="donut-wrap"><canvas id="vo_pri"></canvas><div class="donut-pct">100%</div></div>
+      <div class="pop-legend"><span><div class="dot" style="background:rgba(255,255,255,0.35)"></div>Pending</span><span><div class="dot" style="background:#fff"></div>Completed</span></div>
+      <div class="materials-tag"><ul><li>Placa de cigarrera</li></ul></div>
+    </div>
+    <div class="pop-card">
+      <h3>Secondary POP Status</h3><div class="pos-count">1,610 POS</div>
+      <div class="donut-wrap"><canvas id="vo_sec"></canvas><div class="donut-pct">99%</div></div>
+      <div class="pop-legend"><span><div class="dot" style="background:rgba(255,255,255,0.35)"></div>Pending</span><span><div class="dot" style="background:#fff"></div>Completed</span></div>
+      <div class="materials-tag"><ul><li>Dispenser Velo/Vuse</li><li>Flap</li><li>Flyer</li><li>Manteleta</li><li>Placa dispenser</li><li>Triptico</li></ul></div>
+    </div>
+    <div class="dates-card">
+      <div style="display:flex;justify-content:space-between"><div class="dates-title">Campaign Dates</div><div class="date-icon">📅</div></div>
+      <div><div class="date-label">Kick off:</div><div class="date-value">25/11/2025</div></div>
+      <div><div class="date-label">Projected end date:</div><div class="date-value">30/01/2026</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VELO BODEGAS -->
+<div class="campaign-section theme-blue">
+  <div class="campaign-header">Velo Bodegas</div>
+  <div class="campaign-row">
+    <div class="pop-card">
+      <h3>Primary POP Status</h3><div class="pos-count">44 POS</div>
+      <div class="donut-wrap"><canvas id="vb_pri"></canvas><div class="donut-pct">98%</div></div>
+      <div class="pop-legend"><span><div class="dot" style="background:rgba(255,255,255,0.35)"></div>Pending</span><span><div class="dot" style="background:#fff"></div>Completed</span></div>
+      <div class="materials-tag"><ul><li>Placa de cigarrera</li></ul></div>
+    </div>
+    <div class="pop-card">
+      <h3>Secondary POP Status</h3><div class="pos-count">410 POS</div>
+      <div class="donut-wrap"><canvas id="vb_sec"></canvas><div class="donut-pct">90%</div></div>
+      <div class="pop-legend"><span><div class="dot" style="background:rgba(255,255,255,0.35)"></div>Pending</span><span><div class="dot" style="background:#fff"></div>Completed</span></div>
+      <div class="materials-tag"><ul><li>Jalavistas</li><li>Máscara</li><li>Table tent</li></ul></div>
+    </div>
+    <div class="dates-card">
+      <div style="display:flex;justify-content:space-between"><div class="dates-title">Campaign Dates</div><div class="date-icon">📅</div></div>
+      <div><div class="date-label">Kick off:</div><div class="date-value">03/02/2026</div></div>
+      <div><div class="date-label">Projected end date:</div><div class="date-value">10/02/2026</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VELO SEMÁFORO -->
+<div class="campaign-section theme-blue">
+  <div class="campaign-header">Velo Semáforo</div>
+  <div class="campaign-row">
+    <div class="pop-card">
+      <h3>Primary POP Status</h3><div class="pos-count">19 POS</div>
+      <div class="donut-wrap"><canvas id="vs_pri"></canvas><div class="donut-pct">100%</div></div>
+      <div class="pop-legend"><span><div class="dot" style="background:rgba(255,255,255,0.35)"></div>Pending</span><span><div class="dot" style="background:#fff"></div>Completed</span></div>
+      <div class="materials-tag"><ul><li>Placa de cigarrera</li></ul></div>
+    </div>
+    <div class="dates-card">
+      <div style="display:flex;justify-content:space-between"><div class="dates-title">Campaign Dates</div><div class="date-icon">📅</div></div>
+      <div><div class="date-label">Kick off:</div><div class="date-value">26/12/2025</div></div>
+      <div><div class="date-label">Projected end date:</div><div class="date-value">30/12/2025</div></div>
+    </div>
+    <div style="flex:2"></div>
+  </div>
+</div>
+
+<!-- VELO 8MG -->
+<div class="campaign-section theme-blue">
+  <div class="campaign-header">VELO 8MG</div>
+  <div class="campaign-row">
+    <div class="pop-card">
+      <h3>Secondary POP Status</h3><div class="pos-count">477 POS</div>
+      <div class="donut-wrap"><canvas id="v8_sec"></canvas><div class="donut-pct">95%</div></div>
+      <div class="pop-legend"><span><div class="dot" style="background:rgba(255,255,255,0.35)"></div>Pending</span><span><div class="dot" style="background:#fff"></div>Completed</span></div>
+      <div class="materials-tag"><ul><li>Diptico</li><li>Menuboard</li><li>Placa facing</li><li>Placa nicho</li><li>Reel Velo 8MG</li><li>Franja / Pared / Flap Velo Multicategoría</li></ul></div>
+    </div>
+    <div class="dates-card">
+      <div style="display:flex;justify-content:space-between"><div class="dates-title">Campaign Dates</div><div class="date-icon">📅</div></div>
+      <div><div class="date-label">Kick off:</div><div class="date-value">23/03/2026</div></div>
+      <div><div class="date-label">Projected end date:</div><div class="date-value">27/04/2026</div></div>
+    </div>
+    <div style="flex:2"></div>
+  </div>
+</div>
+
+<!-- VUSE 3K -->
+<div class="campaign-section theme-purple">
+  <div class="campaign-header">Vuse 3K</div>
+  <div class="campaign-row">
+    <div class="pop-card">
+      <h3>Primary POP* Status</h3><div class="pos-count">561 POS</div>
+      <div class="donut-wrap"><canvas id="v3_pri"></canvas><div class="donut-pct">100%</div></div>
+      <div class="pop-legend"><span><div class="dot" style="background:rgba(255,255,255,0.35)"></div>Pending</span><span><div class="dot" style="background:#fff"></div>Completed</span></div>
+      <div class="materials-tag"><ul><li>Placa de cigarrera</li></ul></div>
+    </div>
+    <div class="pop-card">
+      <h3>Secondary POP** Status</h3><div class="pos-count">1,751 POS</div>
+      <div class="donut-wrap"><canvas id="v3_sec"></canvas><div class="donut-pct">94%</div></div>
+      <div class="pop-legend"><span><div class="dot" style="background:rgba(255,255,255,0.35)"></div>Pending</span><span><div class="dot" style="background:#fff"></div>Completed</span></div>
+      <div class="materials-tag"><ul><li>Table tent</li><li>Diptico</li><li>Placa de dispenser</li><li>Dispenser Vuse/Vuse</li><li>Placa facing</li></ul></div>
+    </div>
+    <div class="dates-card">
+      <div style="display:flex;justify-content:space-between"><div class="dates-title">Campaign Dates</div><div class="date-icon">📅</div></div>
+      <div><div class="date-label">Kick off:</div><div class="date-value">12/01/2026</div></div>
+      <div><div class="date-label">Projected end date:</div><div class="date-value">15/04/2026</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VUSE 3K NUEVO LEGAL -->
+<div class="campaign-section theme-purple">
+  <div class="campaign-header">Vuse 3K – Nuevo Legal</div>
+  <div class="campaign-row">
+    <div class="pop-card">
+      <h3>Primary POP* Status</h3><div class="pos-count">337 POS</div>
+      <div class="donut-wrap"><canvas id="vnl_pri"></canvas><div class="donut-pct">95%</div></div>
+      <div class="pop-legend"><span><div class="dot" style="background:rgba(255,255,255,0.35)"></div>Pending</span><span><div class="dot" style="background:#fff"></div>Completed</span></div>
+      <div class="materials-tag"><ul><li>Placa de cigarrera</li></ul></div>
+    </div>
+    <div class="pop-card">
+      <h3>Secondary POP** Status</h3><div class="pos-count">19 POS</div>
+      <div class="donut-wrap"><canvas id="vnl_sec"></canvas><div class="donut-pct">95%</div></div>
+      <div class="pop-legend"><span><div class="dot" style="background:rgba(255,255,255,0.35)"></div>Pending</span><span><div class="dot" style="background:#fff"></div>Completed</span></div>
+      <div class="materials-tag"><ul><li>Franja Vuse - D. Multicategoría</li><li>Sticker Vuse - D. Multicategoría</li></ul></div>
+    </div>
+    <div class="dates-card">
+      <div style="display:flex;justify-content:space-between"><div class="dates-title">Campaign Dates</div><div class="date-icon">📅</div></div>
+      <div><div class="date-label">Kick off:</div><div class="date-value">24/03/2026</div></div>
+      <div><div class="date-label">Projected end date:</div><div class="date-value">27/04/2026</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VUSE -->
+<div class="campaign-section theme-purple">
+  <div class="campaign-header">Vuse</div>
+  <div class="campaign-row">
+    <div class="pop-card">
+      <h3>Secondary POP Status</h3><div class="pos-count">1,759 POS</div>
+      <div class="donut-wrap"><canvas id="vuse_sec"></canvas><div class="donut-pct">98%</div></div>
+      <div class="pop-legend"><span><div class="dot" style="background:rgba(255,255,255,0.35)"></div>Pending</span><span><div class="dot" style="background:#fff"></div>Completed</span></div>
+      <div class="materials-tag"><ul><li>Header</li><li>Menuboard</li><li>Esquinero</li><li>Cenefas counter</li></ul></div>
+    </div>
+    <div class="dates-card">
+      <div style="display:flex;justify-content:space-between"><div class="dates-title">Campaign Dates</div><div class="date-icon">📅</div></div>
+      <div><div class="date-label">Kick off:</div><div class="date-value">22/01/2026</div></div>
+      <div><div class="date-label">Projected end date:</div><div class="date-value">30/03/2026</div></div>
+    </div>
+    <div style="flex:2"></div>
+  </div>
+</div>
+
+<!-- VIBRIN TAMBO -->
+<div class="campaign-section theme-red">
+  <div class="campaign-header">Vibrin Tambo</div>
+  <div class="campaign-row">
+    <div class="pop-card">
+      <h3>Secondary POP Status</h3><div class="pos-count">740 POS</div>
+      <div class="donut-wrap"><canvas id="vib_sec"></canvas><div class="donut-pct">100%</div></div>
+      <div class="pop-legend"><span><div class="dot" style="background:rgba(255,255,255,0.35)"></div>Pending</span><span><div class="dot" style="background:#fff"></div>Completed</span></div>
+      <div class="materials-tag"><ul><li>Vibrin</li></ul></div>
+    </div>
+    <div class="dates-card">
+      <div style="display:flex;justify-content:space-between"><div class="dates-title">Campaign Dates</div><div class="date-icon">📅</div></div>
+      <div><div class="date-label">Kick off:</div><div class="date-value">28/11/2025</div></div>
+      <div><div class="date-label">Projected end date:</div><div class="date-value">16/12/2025</div></div>
+    </div>
+    <div style="flex:2"></div>
+  </div>
+</div>
+
+<script>
+function makeDonut(id, pct) {
+  const ctx = document.getElementById(id);
+  if (!ctx) return;
+  ctx.width = 100; ctx.height = 100;
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: { datasets: [{ data: [100 - pct, pct], backgroundColor: ['rgba(255,255,255,0.25)', 'rgba(255,255,255,0.92)'], borderWidth: 0, hoverOffset: 0 }] },
+    options: { responsive: false, maintainAspectRatio: false, cutout: '72%', plugins: { legend: { display: false }, tooltip: { enabled: false } }, animation: { duration: 900, easing: 'easeInOutQuart' } }
+  });
+}
+makeDonut('e_pri', 58);   makeDonut('e_sec', 100);
+makeDonut('lsc_sec', 97);
+makeDonut('vo_pri', 100); makeDonut('vo_sec', 99);
+makeDonut('vb_pri', 98);  makeDonut('vb_sec', 90);
+makeDonut('vs_pri', 100);
+makeDonut('v8_sec', 95);
+makeDonut('v3_pri', 100); makeDonut('v3_sec', 94);
+makeDonut('vnl_pri', 95); makeDonut('vnl_sec', 95);
+makeDonut('vuse_sec', 98);
+makeDonut('vib_sec', 100);
+</script>
+</body>
+</html>
